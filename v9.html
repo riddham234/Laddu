@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>No Escape 😈</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#b04a6a,#7a1633);
+  color:white;
+  text-align:center;
+}
+
+/* ---------- COMMON ---------- */
+button{
+  padding:18px 40px;
+  font-size:24px;
+  border:none;
+  border-radius:16px;
+  cursor:pointer;
+}
+
+/* ---------- INITIAL PAGE ---------- */
+h1{
+  font-family:Pacifico;
+  font-size:56px;
+  margin-top:90px;
+}
+
+#yesBtn{
+  background:#ff2f92;
+  color:white;
+  box-shadow:0 0 30px hotpink;
+}
+
+#noBtn{
+  position:absolute;
+  background:#111;
+  color:white;
+  box-shadow:0 0 25px red;
+}
+
+#taunt{
+  margin-top:25px;
+  font-size:22px;
+  font-family:Creepster;
+}
+
+/* ---------- MODAL ---------- */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.box{
+  background:#3a001f;
+  padding:50px;
+  border-radius:30px;
+  width:70%;
+  max-width:700px;
+  font-family:Pacifico;
+}
+
+.corner{
+  position:fixed;
+  bottom:25px;
+  right:30px;
+  font-size:18px;
+  opacity:.8;
+}
+
+/* ---------- AISE NA KARO ---------- */
+.bigCry{
+  font-family:Creepster;
+  font-size:6vw;
+}
+
+/* ---------- YES BUBBLE ---------- */
+.yesBubble{
+  font-size:3vw;
+  padding:25px 60px;
+  background:#ff2f92;
+  border-radius:60px;
+  cursor:pointer;
+  box-shadow:0 0 40px hotpink;
+}
+
+/* ---------- COUNTDOWN ---------- */
+.count{
+  font-size:160px;
+  font-family:Creepster;
+  animation:shake .15s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-10px)}
+  50%{transform:translateX(10px)}
+  75%{transform:translateX(-10px)}
+}
+
+/* ---------- HEARTS ---------- */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:26px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+<button id="yesBtn">YES 💖</button>
+<button id="noBtn">NO 😐</button>
+<div id="taunt"></div>
+
+<!-- AUDIO -->
+<audio id="evil" src="https://assets.mixkit.co/sfx/preview/mixkit-evil-laugh-246.mp3"></audio>
+<audio id="aww" src="https://assets.mixkit.co/sfx/preview/mixkit-cute-cartoon-voice-2231.mp3"></audio>
+
+<!-- SILENT UNLOCK AUDIO -->
+<audio id="bgUnlock" loop>
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-ambience-river-ambience-243.mp3">
+</audio>
+
+<script>
+let audioUnlocked=false;
+
+const evil=document.getElementById("evil");
+const aww=document.getElementById("aww");
+const bgUnlock=document.getElementById("bgUnlock");
+const taunt=document.getElementById("taunt");
+const noBtn=document.getElementById("noBtn");
+
+const taunts=[
+  "❌ Wrong button detected",
+  "😈 Nice try",
+  "🚫 NO is disabled",
+  "💖 YES is glowing for a reason",
+  "😂 That won’t work"
+];
+
+/* ---------- AUDIO UNLOCK ---------- */
+function unlockAudio(){
+  if(audioUnlocked) return;
+  bgUnlock.volume = 0.01;
+  bgUnlock.play();
+  audioUnlocked=true;
+}
+
+/* ---------- NO BUTTON ---------- */
+noBtn.onmouseover=()=>{
+  if(audioUnlocked){
+    evil.currentTime=0;
+    evil.play();
+  }
+  taunt.innerText=taunts[Math.floor(Math.random()*taunts.length)];
+  noBtn.style.left=Math.random()*(innerWidth-150)+"px";
+  noBtn.style.top=Math.random()*(innerHeight-150)+"px";
+};
+
+/* ---------- YES BUTTON ---------- */
+document.getElementById("yesBtn").onclick=()=>{
+  unlockAudio();
+  aww.currentTime=0;
+  aww.play();
+  areYouSure();
+};
+
+/* ---------- ARE YOU SURE ---------- */
+function areYouSure(){
+  modal(`
+    <h2>Are you sure? 💭</h2>
+    <button onclick="thinkAgain()">YES 💖</button>
+    <div class="corner" id="soch">sochunga 😭</div>
+  `);
+  document.getElementById("soch").onmouseover=aiseNaKaro;
+}
+
+/* ---------- THINK AGAIN (ONLY CHANGE HERE) ---------- */
+function thinkAgain(){
+  modal(`
+    <h2>😈 Think again…<br>Are you 100% sure?</h2>
+    <button onclick="count()">YES</button>
+    <button onclick="count()">Obviously YES 😈</button>
+    <div class="corner" id="soch2">sochunga 😭</div>
+  `);
+  document.getElementById("soch2").onmouseover=aiseNaKaro;
+}
+
+/* ---------- AISE NA KARO ---------- */
+function aiseNaKaro(){
+  modal(`<div class="bigCry">AISE NA KARO NA 😭</div>`);
+  setTimeout(()=>{
+    modal(`
+      <div class="bigCry">AISE NA KARO NA 😭</div><br><br>
+      <div class="yesBubble" onclick="count()">Please say YES 🥺</div>
+    `);
+  },2000);
+}
+
+/* ---------- COUNTDOWN ---------- */
+function count(){
+  let n=3;
+  const m=document.createElement("div");
+  m.className="modal";
+  m.innerHTML=`<div class="count">${n}</div>`;
+  document.body.appendChild(m);
+
+  const i=setInterval(()=>{
+    n--;
+    m.querySelector(".count").innerText=n;
+    if(n===0){
+      clearInterval(i);
+      finalPage();
+    }
+  },1000);
+}
+
+/* ---------- FINAL PAGE ---------- */
+function finalPage(){
+  document.body.innerHTML=`
+    <div style="
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#b04a6a,#7a1633);
+    ">
+      <h1 style="font-size:72px;font-family:Pacifico">
+        💖 You are officially mine 💖
+      </h1>
+
+      <h2 style="font-size:46px;font-family:Pacifico;margin-top:-10px">
+        Only love 💖
+      </h2>
+
+      <h3 style="font-size:42px;font-family:Creepster;margin-top:30px">
+        NO ESCAPE 😈
+      </h3>
+    </div>
+  `;
+
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*innerWidth+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },120);
+}
+
+/* ---------- MODAL HELPER ---------- */
+function modal(html){
+  document.querySelectorAll(".modal").forEach(m=>m.remove());
+  const m=document.createElement("div");
+  m.className="modal";
+  m.innerHTML=`<div class="box">${html}</div>`;
+  document.body.appendChild(m);
+}
+</script>
+
+</body>
+</html>
